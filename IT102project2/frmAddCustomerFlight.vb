@@ -9,12 +9,6 @@ Public Class frmAddCustomerFlight
         intPassengerID = intReceivedValue
     End Sub
     Private Sub frmAddCustomerFlight_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Dim databasePath As String =
-            Path.GetFullPath(Path.Combine(Application.StartupPath,
-                     "..\..\..\flyme2themoon.db"))
-
-        Dim connectionString As String =
-            "Data Source=" & databasePath & ";Version=3;"
 
         Using conn As New SQLiteConnection(connectionString)
             conn.Open()
@@ -38,13 +32,6 @@ Public Class frmAddCustomerFlight
 
         cboflightchosen = cboflights.SelectedValue
         strseatchosen = txtinput.Text
-
-        Dim databasePath As String =
-            Path.GetFullPath(Path.Combine(Application.StartupPath,
-                     "..\..\..\flyme2themoon.db"))
-
-        Dim connectionString As String =
-            "Data Source=" & databasePath & ";Version=3;"
 
         Using conn As New SQLiteConnection(connectionString)
             conn.Open()

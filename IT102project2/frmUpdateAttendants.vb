@@ -10,13 +10,6 @@ Public Class frmUpdateAttendants
     End Sub
 
     Private Sub frmUpdateAttendants_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Dim databasePath As String =
-            Path.GetFullPath(Path.Combine(Application.StartupPath,
-                     "..\..\..\flyme2themoon.db"))
-
-        Dim connectionString As String =
-            "Data Source=" & databasePath & ";Version=3;"
-
         Using conn As New SQLiteConnection(connectionString)
             conn.Open()
 
@@ -61,13 +54,6 @@ Public Class frmUpdateAttendants
             "    dtmDateOfHire = @dtmDateOfHire, " &
             "    dtmDateOfTermination = @dtmDateOfTermination " &
             "WHERE intAttendantID = @intAttendantID"
-
-        Dim databasePath As String =
-            Path.GetFullPath(Path.Combine(Application.StartupPath,
-                     "..\..\..\flyme2themoon.db"))
-
-        Dim connectionString As String =
-            "Data Source=" & databasePath & ";Version=3;"
 
         Using conn As New SQLiteConnection(connectionString)
             conn.Open()

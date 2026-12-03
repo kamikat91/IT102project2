@@ -18,4 +18,9 @@
         Dim frmoverallstatisticsdisplay As New frmOverallStatistics
         frmoverallstatisticsdisplay.ShowDialog()
     End Sub
+
+    Private Sub btnadministration_Click(sender As Object, e As EventArgs) Handles btnadministration.Click
+        Dim frmadminmainmenudisplay As New frmAdminMainMenuForm
+        frmadminmainmenudisplay.ShowDialog()
+    End Sub
 End Class

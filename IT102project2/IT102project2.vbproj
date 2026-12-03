@@ -94,6 +94,36 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="frmAddAttendants.Designer.vb">
+      <DependentUpon>frmAddAttendants.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmAddAttendants.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAddAttendantsToFlights.Designer.vb">
+      <DependentUpon>frmAddAttendantsToFlights.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmAddAttendantsToFlights.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAddPilot.Designer.vb">
+      <DependentUpon>frmAddPilot.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmAddPilot.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAddPilotToFlights.Designer.vb">
+      <DependentUpon>frmAddPilotToFlights.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmAddPilotToFlights.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAdminMainMenuForm.Designer.vb">
+      <DependentUpon>frmAdminMainMenuForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmAdminMainMenuForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmAddCustomer.Designer.vb">
       <DependentUpon>frmAddCustomer.vb</DependentUpon>
     </Compile>
@@ -149,6 +179,18 @@
       <DependentUpon>frmMain.vb</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmManageAttendants.Designer.vb">
+      <DependentUpon>frmManageAttendants.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmManageAttendants.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmManagePilots.Designer.vb">
+      <DependentUpon>frmManagePilots.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmManagePilots.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmOverallStatistics.Designer.vb">
       <DependentUpon>frmOverallStatistics.vb</DependentUpon>
     </Compile>
@@ -191,6 +233,7 @@
     <Compile Include="frmUpdatePilots.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ModShare.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
@@ -209,11 +252,26 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="frmAddAttendants.resx">
+      <DependentUpon>frmAddAttendants.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAddAttendantsToFlights.resx">
+      <DependentUpon>frmAddAttendantsToFlights.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmAddCustomer.resx">
       <DependentUpon>frmAddCustomer.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmAddCustomerFlight.resx">
       <DependentUpon>frmAddCustomerFlight.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAddPilot.resx">
+      <DependentUpon>frmAddPilot.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAddPilotToFlights.resx">
+      <DependentUpon>frmAddPilotToFlights.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAdminMainMenuForm.resx">
+      <DependentUpon>frmAdminMainMenuForm.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmAttendantFlights.resx">
       <DependentUpon>frmAttendantFlights.vb</DependentUpon>
@@ -235,6 +293,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmMain.resx">
       <DependentUpon>frmMain.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmManageAttendants.resx">
+      <DependentUpon>frmManageAttendants.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmManagePilots.resx">
+      <DependentUpon>frmManagePilots.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmOverallStatistics.resx">
       <DependentUpon>frmOverallStatistics.vb</DependentUpon>
