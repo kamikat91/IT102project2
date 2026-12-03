@@ -10,9 +10,8 @@ Public Class frmAddCustomerFlight
     End Sub
     Private Sub frmAddCustomerFlight_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
-        Using conn As New SQLiteConnection(connectionString)
-            conn.Open()
-            Dim strquery As String = "SELECT intFlightID, strFlightNumber FROM TFlights"
+
+        Dim strquery As String = "SELECT intFlightID, strFlightNumber FROM TFlights"
 
             Using command As New SQLiteCommand(strquery, conn)
                 Dim adapter As New SQLiteDataAdapter(command)
@@ -23,7 +22,7 @@ Public Class frmAddCustomerFlight
                 cboflights.DisplayMember = "strFlightNumber"
                 cboflights.ValueMember = "intFlightID"
             End Using
-        End Using
+
     End Sub
 
     Private Sub btnsubmit_Click(sender As Object, e As EventArgs) Handles btnsubmit.Click
@@ -33,9 +32,8 @@ Public Class frmAddCustomerFlight
         cboflightchosen = cboflights.SelectedValue
         strseatchosen = txtinput.Text
 
-        Using conn As New SQLiteConnection(connectionString)
-            conn.Open()
-            Dim strInsertQuery As String = "INSERT INTO TFlightPassengers (intFlightID, intPassengerID, strSeat) " &
+
+        Dim strInsertQuery As String = "INSERT INTO TFlightPassengers (intFlightID, intPassengerID, strSeat) " &
                                  "VALUES (@intFlightID, @intPassengerID, @strSeat)"
 
             Using command As New SQLiteCommand(strInsertQuery, conn)
@@ -44,6 +42,6 @@ Public Class frmAddCustomerFlight
                 command.Parameters.AddWithValue("@strSeat", strseatchosen)
                 command.ExecuteNonQuery()
             End Using
-        End Using
+
     End Sub
 End Class

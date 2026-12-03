@@ -23,4 +23,14 @@
         Dim frmadminmainmenudisplay As New frmAdminMainMenuForm
         frmadminmainmenudisplay.ShowDialog()
     End Sub
+
+    Private Sub frmMain_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        OpenDatabaseConnection()
+
+    End Sub
+
+    Private Sub frmMain_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
+        CloseDatabaseConnection()
+
+    End Sub
 End Class

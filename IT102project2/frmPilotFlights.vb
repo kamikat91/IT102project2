@@ -9,9 +9,8 @@ Public Class frmPilotFlights
     End Sub
     Private Sub frmPilotFlights_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
-        Using conn As New SQLiteConnection(connectionString)
-            conn.Open()
-            Dim strQuery As String = "SELECT COALESCE (SUM(TFlights.intMilesFlown), 0) " &
+
+        Dim strQuery As String = "SELECT COALESCE (SUM(TFlights.intMilesFlown), 0) " &
                              "FROM TFlights " &
                              "JOIN TPilotFlights ON TFlights.intFlightID = TPilotFlights.intFlightID " &
                              "WHERE TPilotFlights.intPilotID = @intPilotID"
@@ -30,16 +29,15 @@ Public Class frmPilotFlights
                                             "WHERE TPilotFlights.intPilotID = @intPilotID " &
                                             "ORDER BY TFlights.strFlightNumber"
 
-            Using command As New SQLiteCommand(strFlightsQuery, conn)
-                command.Parameters.AddWithValue("@intPilotID", intPilotID)
+        Using command As New SQLiteCommand(strFlightsQuery, conn)
+            command.Parameters.AddWithValue("@intPilotID", intPilotID)
 
-                Using reader As SQLiteDataReader = command.ExecuteReader()
-                    lstflights.Items.Clear()
+            Using reader As SQLiteDataReader = command.ExecuteReader()
+                lstflights.Items.Clear()
 
-                    While reader.Read()
-                        lstflights.Items.Add(reader("strFlightNumber").ToString())
-                    End While
-                End Using
+                While reader.Read()
+                    lstflights.Items.Add(reader("strFlightNumber").ToString())
+                End While
             End Using
         End Using
     End Sub

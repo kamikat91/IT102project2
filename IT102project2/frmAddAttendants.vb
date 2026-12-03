@@ -9,9 +9,8 @@ Public Class frmAddAttendants
         Dim strDateOfTermination As String = txtdateoftermination.Text
         Dim intNextPrimaryKey As Integer
 
-        Using conn As New SQLiteConnection(connectionString)
-            conn.Open()
-            Dim strKeyQuery As String = "SELECT MAX(intAttendantID) + 1 FROM TAttendants"
+
+        Dim strKeyQuery As String = "SELECT MAX(intAttendantID) + 1 FROM TAttendants"
             Using command As New SQLiteCommand(strKeyQuery, conn)
                 Using reader As SQLiteDataReader = command.ExecuteReader()
                     reader.Read()
@@ -26,7 +25,7 @@ Public Class frmAddAttendants
             Using command As New SQLiteCommand(strInsertQuery, conn)
                 command.ExecuteNonQuery()
             End Using
-            '' this query does the insert
-        End Using
+        '' this query does the insert
+
     End Sub
 End Class

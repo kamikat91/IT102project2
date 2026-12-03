@@ -4,9 +4,6 @@
         InitializeComponent()
         intAttendantID = intReceivedValue
     End Sub
-    Private Sub frmAttendantMainMenu_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-
-    End Sub
 
     Private Sub btnupdateattendants_Click(sender As Object, e As EventArgs) Handles btnupdateattendants.Click
         Dim frmupdateattendantsdisplay As New frmUpdateAttendants(intAttendantID)

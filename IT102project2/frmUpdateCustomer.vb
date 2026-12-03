@@ -10,10 +10,9 @@ Public Class frmUpdateCustomer
     End Sub
 
     Private Sub frmUpdateCustomer_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Using conn As New SQLiteConnection(connectionString)
-            conn.Open()
 
-            Dim strQuery As String = "SELECT intStateID, strState FROM TStates"
+
+        Dim strQuery As String = "SELECT intStateID, strState FROM TStates"
             Using command As New SQLiteCommand(strQuery, conn)
                 Dim adapter As New SQLiteDataAdapter(command)
                 Dim dataTable As New DataTable()
@@ -41,7 +40,7 @@ Public Class frmUpdateCustomer
                     End If
                 End Using
             End Using
-        End Using
+
     End Sub
 
     Private Sub btnsubmit_Click(sender As Object, e As EventArgs) Handles btnsubmit.Click
@@ -87,9 +86,7 @@ Public Class frmUpdateCustomer
             "    strEmail = @strEmail " &
             "WHERE intPassengerID = @intPassengerID"
 
-        Using conn As New SQLiteConnection(connectionString)
-            conn.Open()
-            Using command As New SQLiteCommand(strUpdateQuery, conn)
+        Using command As New SQLiteCommand(strUpdateQuery, conn)
                 command.Parameters.AddWithValue("@strFirstName", strFirstName)
                 command.Parameters.AddWithValue("@strLastName", strLastName)
                 command.Parameters.AddWithValue("@strAddress", strAddress)
@@ -102,7 +99,7 @@ Public Class frmUpdateCustomer
 
                 command.ExecuteNonQuery()
             End Using
-        End Using
+
 
         MessageBox.Show("Row updated!")
     End Sub

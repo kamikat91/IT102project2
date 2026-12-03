@@ -5,9 +5,6 @@
         InitializeComponent()
         intPilotID = intReceivedValue
     End Sub
-    Private Sub frmPilotMainMenu_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-
-    End Sub
 
     Private Sub btnupdatepilots_Click(sender As Object, e As EventArgs) Handles btnupdatepilots.Click
         Dim frmupdatepilotdisplay As New frmUpdatePilots(intPilotID)

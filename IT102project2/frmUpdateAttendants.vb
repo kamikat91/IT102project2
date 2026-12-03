@@ -10,10 +10,9 @@ Public Class frmUpdateAttendants
     End Sub
 
     Private Sub frmUpdateAttendants_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Using conn As New SQLiteConnection(connectionString)
-            conn.Open()
 
-            Dim strSelectAttendant As String = "SELECT * FROM TAttendants WHERE intAttendantID = @intAttendantID"
+
+        Dim strSelectAttendant As String = "SELECT * FROM TAttendants WHERE intAttendantID = @intAttendantID"
             Using cmdAttendant As New SQLiteCommand(strSelectAttendant, conn)
                 cmdAttendant.Parameters.AddWithValue("@intAttendantID", intAttendantID)
 
@@ -27,7 +26,7 @@ Public Class frmUpdateAttendants
                     End If
                 End Using
             End Using
-        End Using
+
     End Sub
 
     Private Sub btnsubmit_Click(sender As Object, e As EventArgs) Handles btnsubmit.Click
@@ -55,9 +54,8 @@ Public Class frmUpdateAttendants
             "    dtmDateOfTermination = @dtmDateOfTermination " &
             "WHERE intAttendantID = @intAttendantID"
 
-        Using conn As New SQLiteConnection(connectionString)
-            conn.Open()
-            Using command As New SQLiteCommand(strUpdateQuery, conn)
+
+        Using command As New SQLiteCommand(strUpdateQuery, conn)
                 command.Parameters.AddWithValue("@strFirstName", strFirstName)
                 command.Parameters.AddWithValue("@strLastName", strLastName)
                 command.Parameters.AddWithValue("@strEmployeeID", strEmployeeID)
@@ -67,7 +65,7 @@ Public Class frmUpdateAttendants
 
                 command.ExecuteNonQuery()
             End Using
-        End Using
+
 
         MessageBox.Show("Row updated!")
     End Sub

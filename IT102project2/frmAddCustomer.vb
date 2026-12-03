@@ -3,18 +3,15 @@ Imports System.IO
 
 Public Class frmAddCustomer
     Private Sub frmAddCustomer_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Using conn As New SQLiteConnection(connectionString)
-            conn.Open()
-            Dim strQuery As String = "SELECT intStateID, strState FROM TStates"
-            Using command As New SQLiteCommand(strQuery, conn)
-                Dim adapter As New SQLiteDataAdapter(command)
-                Dim dataTable As New DataTable()
-                adapter.Fill(dataTable)
+        Dim strQuery As String = "SELECT intStateID, strState FROM TStates"
+        Using command As New SQLiteCommand(strQuery, conn)
+            Dim adapter As New SQLiteDataAdapter(command)
+            Dim dataTable As New DataTable()
+            adapter.Fill(dataTable)
 
-                cbostate.DataSource = dataTable
-                cbostate.DisplayMember = "strState"
-                cbostate.ValueMember = "intStateID"
-            End Using
+            cbostate.DataSource = dataTable
+            cbostate.DisplayMember = "strState"
+            cbostate.ValueMember = "intStateID"
         End Using
     End Sub
 
@@ -50,9 +47,8 @@ Public Class frmAddCustomer
         strZip = txtzipcode.Text
         intStateID = cbostate.SelectedValue
 
-        Using conn As New SQLiteConnection(connectionString)
-            conn.Open()
-            Dim strKeyQuery As String = "SELECT MAX(intPassengerID) + 1 FROM TPassengers"
+
+        Dim strKeyQuery As String = "SELECT MAX(intPassengerID) + 1 FROM TPassengers"
             Using command As New SQLiteCommand(strKeyQuery, conn)
                 Using reader As SQLiteDataReader = command.ExecuteReader()
                     reader.Read()
@@ -68,7 +64,6 @@ Public Class frmAddCustomer
             Using command As New SQLiteCommand(strInsertQuery, conn)
                 command.ExecuteNonQuery()
             End Using
-            '' this query does the insert
-        End Using
+        '' this query does the insert
     End Sub
 End Class

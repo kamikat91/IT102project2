@@ -2,18 +2,15 @@
 
 Public Class frmAddPilot
     Private Sub frmAddPilot_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Using conn As New SQLiteConnection(connectionString)
-            conn.Open()
-            Dim strQuery As String = "SELECT intPilotRoleID, strPilotRole FROM TPilotRoles"
-            Using command As New SQLiteCommand(strQuery, conn)
-                Dim adapter As New SQLiteDataAdapter(command)
-                Dim dataTable As New DataTable()
-                adapter.Fill(dataTable)
+        Dim strQuery As String = "SELECT intPilotRoleID, strPilotRole FROM TPilotRoles"
+        Using command As New SQLiteCommand(strQuery, conn)
+            Dim adapter As New SQLiteDataAdapter(command)
+            Dim dataTable As New DataTable()
+            adapter.Fill(dataTable)
 
-                cbopilotroles.DataSource = dataTable
-                cbopilotroles.DisplayMember = "strPilotRole"
-                cbopilotroles.ValueMember = "intPilotRoleID"
-            End Using
+            cbopilotroles.DataSource = dataTable
+            cbopilotroles.DisplayMember = "strPilotRole"
+            cbopilotroles.ValueMember = "intPilotRoleID"
         End Using
     End Sub
 
@@ -35,9 +32,7 @@ Public Class frmAddPilot
         strDateOfLicense = txtdateoflicense.Text
         intPilotRoleID = cbopilotroles.SelectedValue
 
-        Using conn As New SQLiteConnection(connectionString)
-            conn.Open()
-            Dim strKeyQuery As String = "SELECT MAX(intPilotID) + 1 FROM TPilots"
+        Dim strKeyQuery As String = "SELECT MAX(intPilotID) + 1 FROM TPilots"
             Using command As New SQLiteCommand(strKeyQuery, conn)
                 Using reader As SQLiteDataReader = command.ExecuteReader()
                     reader.Read()
@@ -53,7 +48,6 @@ Public Class frmAddPilot
             Using command As New SQLiteCommand(strInsertQuery, conn)
                 command.ExecuteNonQuery()
             End Using
-            '' this query does the insert
-        End Using
+        '' this query does the insert
     End Sub
 End Class

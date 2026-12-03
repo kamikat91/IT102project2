@@ -4,11 +4,10 @@ Imports System.IO
 Public Class frmPilotSelect
     Private Sub frmPilotSelect_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
-        Using conn As New SQLiteConnection(connectionString)
-            conn.Open()
 
-            '' get primary key, first name, and last name from tpilots
-            Dim strPilotQuery As String = "SELECT intPilotID, strFirstName || ' ' || strLastName AS strFullName FROM TPilots"
+
+        '' get primary key, first name, and last name from tpilots
+        Dim strPilotQuery As String = "SELECT intPilotID, strFirstName || ' ' || strLastName AS strFullName FROM TPilots"
 
             Using command As New SQLiteCommand(strPilotQuery, conn)
                 Dim adapter As New SQLiteDataAdapter(command)
@@ -20,7 +19,7 @@ Public Class frmPilotSelect
                 cbopilots.ValueMember = "intPilotID"
             End Using
 
-        End Using
+
     End Sub
 
     Private Sub btnsubmit_Click(sender As Object, e As EventArgs) Handles btnsubmit.Click

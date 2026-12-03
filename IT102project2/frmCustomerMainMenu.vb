@@ -6,10 +6,6 @@
         intPassengerID = intReceivedValue
     End Sub
 
-    Private Sub frmCustomerMainMenu_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-
-    End Sub
-
     Private Sub btnupdatecustomers_Click(sender As Object, e As EventArgs) Handles btnupdatecustomers.Click
         Dim frmupdatecustomerdisplay As New frmUpdateCustomer(intPassengerID)
         frmupdatecustomerdisplay.ShowDialog()
