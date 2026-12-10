@@ -160,6 +160,12 @@
     <Compile Include="frmCustomerFlight.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmCustomerLogin.Designer.vb">
+      <DependentUpon>frmCustomerLogin.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmCustomerLogin.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmCustomerMainMenu.Designer.vb">
       <DependentUpon>frmCustomerMainMenu.vb</DependentUpon>
     </Compile>
@@ -172,11 +178,23 @@
     <Compile Include="frmCustomerSelect.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmEmployeeLogin.Designer.vb">
+      <DependentUpon>frmEmployeeLogin.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmEmployeeLogin.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmMain.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmMain.Designer.vb">
       <DependentUpon>frmMain.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMainLogin.Designer.vb">
+      <DependentUpon>frmMainLogin.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMainLogin.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmManageAttendants.Designer.vb">
@@ -285,14 +303,23 @@
     <EmbeddedResource Include="frmCustomerFlight.resx">
       <DependentUpon>frmCustomerFlight.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmCustomerLogin.resx">
+      <DependentUpon>frmCustomerLogin.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmCustomerMainMenu.resx">
       <DependentUpon>frmCustomerMainMenu.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmCustomerSelect.resx">
       <DependentUpon>frmCustomerSelect.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmEmployeeLogin.resx">
+      <DependentUpon>frmEmployeeLogin.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmMain.resx">
       <DependentUpon>frmMain.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMainLogin.resx">
+      <DependentUpon>frmMainLogin.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmManageAttendants.resx">
       <DependentUpon>frmManageAttendants.vb</DependentUpon>

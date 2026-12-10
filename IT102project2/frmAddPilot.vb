@@ -23,6 +23,9 @@ Public Class frmAddPilot
         Dim strDateOfLicense As String
         Dim intPilotRoleID As Integer
         Dim intNextPrimaryKey As Integer
+        Dim strloginID As String
+        Dim strpassword As String
+        Dim intNextStaffKey As Integer
 
         strFirstName = txtfirstname.Text
         strLastName = txtlastname.Text
@@ -31,23 +34,42 @@ Public Class frmAddPilot
         strDateOfTermination = txtdateoftermination.Text
         strDateOfLicense = txtdateoflicense.Text
         intPilotRoleID = cbopilotroles.SelectedValue
+        strloginID = txtloginID.Text
+        strpassword = txtpassword.Text
 
         Dim strKeyQuery As String = "SELECT MAX(intPilotID) + 1 FROM TPilots"
-            Using command As New SQLiteCommand(strKeyQuery, conn)
-                Using reader As SQLiteDataReader = command.ExecuteReader()
-                    reader.Read()
-                    intNextPrimaryKey = reader.GetInt32(0)
-                End Using
+        Using command As New SQLiteCommand(strKeyQuery, conn)
+            Using reader As SQLiteDataReader = command.ExecuteReader()
+                reader.Read()
+                intNextPrimaryKey = reader.GetInt32(0)
             End Using
-            '' this query get the primary key
-            Dim strInsertQuery As String =
-                $"INSERT INTO TPilots VALUES 
+        End Using
+        '' this query get the primary key
+        Dim strInsertQuery As String =
+            $"INSERT INTO TPilots VALUES 
                 ({intNextPrimaryKey}, '{strFirstName}', '{strLastName}', '{strEmployeeID}',
                 '{strDateOfHire}', '{strDateOfTermination}',
                 '{strDateOfLicense}', {intPilotRoleID})"
-            Using command As New SQLiteCommand(strInsertQuery, conn)
-                command.ExecuteNonQuery()
-            End Using
+        Using command As New SQLiteCommand(strInsertQuery, conn)
+            command.ExecuteNonQuery()
+        End Using
         '' this query does the insert
+
+        Dim strStaffKeyQuery As String = "SELECT MAX(intStaffID) + 1 FROM TStaff"
+        Using command As New SQLiteCommand(strStaffKeyQuery, conn)
+            Using reader As SQLiteDataReader = command.ExecuteReader()
+                reader.Read()
+                intNextStaffKey = reader.GetInt32(0)
+            End Using
+        End Using
+        '' this query gets the primary key for TStaff
+
+        Dim strInsertStaffQuery As String =
+            $"INSERT INTO TStaff VALUES 
+                ({intNextStaffKey}, '{strLoginID}', '{strPassword}', 'Pilot', {intNextPrimaryKey})"
+        Using command As New SQLiteCommand(strInsertStaffQuery, conn)
+            command.ExecuteNonQuery()
+        End Using
+        '' this query inserts into TStaff
     End Sub
 End Class

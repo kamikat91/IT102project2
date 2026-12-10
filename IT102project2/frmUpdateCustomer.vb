@@ -36,8 +36,10 @@ Public Class frmUpdateCustomer
                         cbostate.SelectedValue = Convert.ToInt32(reader("intStateID"))
                         txtzipcode.Text = reader("strZip").ToString()
                         txtphonenumber.Text = reader("strPhoneNumber").ToString()
-                        txtemail.Text = reader("strEmail").ToString()
-                    End If
+                    txtemail.Text = reader("strEmail").ToString()
+                    txtloginID.Text = reader("strloginID").ToString()
+                    txtpassword.Text = reader("strpassword").ToString()
+                End If
                 End Using
             End Using
 
@@ -51,7 +53,9 @@ Public Class frmUpdateCustomer
            cbostate.SelectedValue Is Nothing OrElse
            String.IsNullOrWhiteSpace(txtzipcode.Text) OrElse
            String.IsNullOrWhiteSpace(txtphonenumber.Text) OrElse
-           String.IsNullOrWhiteSpace(txtemail.Text) Then
+           String.IsNullOrWhiteSpace(txtemail.Text) OrElse
+           String.IsNullOrWhiteSpace(txtloginID.Text) OrElse
+           String.IsNullOrWhiteSpace(txtpassword.Text) Then
             MessageBox.Show("All fields are required. Please fill in every box.", "Validation Error")
             Exit Sub
         End If
@@ -63,6 +67,8 @@ Public Class frmUpdateCustomer
         Dim strAddress As String
         Dim strCity As String
         Dim strZip As String
+        Dim strloginID As String
+        Dim strpassword As String
         Dim intStateID As Integer
 
         strFirstName = txtfirstname.Text
@@ -72,6 +78,8 @@ Public Class frmUpdateCustomer
         strAddress = txtaddress.Text
         strCity = txtcity.Text
         strZip = txtzipcode.Text
+        strloginID = txtloginID.Text
+        strpassword = txtpassword.Text
         intStateID = Convert.ToInt32(cbostate.SelectedValue)
 
         Dim strUpdateQuery As String =
@@ -83,21 +91,25 @@ Public Class frmUpdateCustomer
             "    intStateID = @intStateID, " &
             "    strZip = @strZip, " &
             "    strPhoneNumber = @strPhoneNumber, " &
-            "    strEmail = @strEmail " &
+            "    strEmail = @strEmail, " &
+            "    strloginID = @strloginID, " &
+            "    strpassword = @strpassword " &
             "WHERE intPassengerID = @intPassengerID"
 
         Using command As New SQLiteCommand(strUpdateQuery, conn)
-                command.Parameters.AddWithValue("@strFirstName", strFirstName)
-                command.Parameters.AddWithValue("@strLastName", strLastName)
-                command.Parameters.AddWithValue("@strAddress", strAddress)
-                command.Parameters.AddWithValue("@strCity", strCity)
-                command.Parameters.AddWithValue("@intStateID", intStateID)
-                command.Parameters.AddWithValue("@strZip", strZip)
-                command.Parameters.AddWithValue("@strPhoneNumber", strPhoneNumber)
-                command.Parameters.AddWithValue("@strEmail", strEmail)
-                command.Parameters.AddWithValue("@intPassengerID", intPassengerID)
+            command.Parameters.AddWithValue("@strFirstName", strFirstName)
+            command.Parameters.AddWithValue("@strLastName", strLastName)
+            command.Parameters.AddWithValue("@strAddress", strAddress)
+            command.Parameters.AddWithValue("@strCity", strCity)
+            command.Parameters.AddWithValue("@intStateID", intStateID)
+            command.Parameters.AddWithValue("@strZip", strZip)
+            command.Parameters.AddWithValue("@strPhoneNumber", strPhoneNumber)
+            command.Parameters.AddWithValue("@strEmail", strEmail)
+            command.Parameters.AddWithValue("@strloginID", strloginID)
+            command.Parameters.AddWithValue("@strpassword", strpassword)
+            command.Parameters.AddWithValue("@intPassengerID", intPassengerID)
 
-                command.ExecuteNonQuery()
+            command.ExecuteNonQuery()
             End Using
 
 

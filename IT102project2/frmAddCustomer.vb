@@ -23,7 +23,9 @@ Public Class frmAddCustomer
            cbostate.SelectedValue Is Nothing OrElse
            String.IsNullOrWhiteSpace(txtzipcode.Text) OrElse
            String.IsNullOrWhiteSpace(txtphonenumber.Text) OrElse
-           String.IsNullOrWhiteSpace(txtemail.Text) Then
+           String.IsNullOrWhiteSpace(txtemail.Text) OrElse
+           String.IsNullOrWhiteSpace(txtloginID.Text) OrElse
+           String.IsNullOrWhiteSpace(txtpassword.Text) Then
             MessageBox.Show("All fields are required. Please fill in every box.", "Validation Error")
             Exit Sub
         End If
@@ -35,6 +37,8 @@ Public Class frmAddCustomer
         Dim strAddress As String
         Dim strCity As String
         Dim strZip As Integer
+        Dim strloginID As String
+        Dim strpassword As String
         Dim intStateID As Integer
         Dim intNextPrimaryKey As Integer
 
@@ -45,6 +49,8 @@ Public Class frmAddCustomer
         strAddress = txtaddress.Text
         strCity = txtcity.Text
         strZip = txtzipcode.Text
+        strloginID = txtloginID.Text
+        strpassword = txtpassword.Text
         intStateID = cbostate.SelectedValue
 
 
@@ -55,13 +61,13 @@ Public Class frmAddCustomer
                     intNextPrimaryKey = reader.GetInt32(0)
                 End Using
             End Using
-            '' this query get the primary key
-            Dim strInsertQuery As String =
+        '' this query get the primary key
+        Dim strInsertQuery As String =
                 $"INSERT INTO TPassengers VALUES 
                 ({intNextPrimaryKey}, '{strFirstName}', '{strLastName}', '{strAddress}',
                 '{strCity}', '{intStateID}',
-                '{strZip}', '{strPhoneNumber}', '{strEmail}')"
-            Using command As New SQLiteCommand(strInsertQuery, conn)
+                '{strZip}', '{strPhoneNumber}', '{strEmail}', '{strloginID}','{strpassword}')"
+        Using command As New SQLiteCommand(strInsertQuery, conn)
                 command.ExecuteNonQuery()
             End Using
         '' this query does the insert

@@ -61,6 +61,8 @@ Public Class frmUpdatePilots
         Dim strDateOfTermination As String = txtdateoftermination.Text
         Dim strDateOfLicense As String = txtdateoflicense.Text
         Dim intPilotRoleID As Integer = Convert.ToInt32(cbopilotroles.SelectedValue)
+        Dim strloginID As String = txtloginID.Text
+        Dim strpassword As String = txtpassword.Text
 
         Dim strUpdateQuery As String =
             "UPDATE TPilots " &
