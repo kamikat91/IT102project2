@@ -26,7 +26,7 @@ Public Class frmCustomerLogin
                     Dim frmCustomerMainMenudisplay As New frmCustomerMainMenu(intPassengerID)
                     frmCustomerMainMenudisplay.ShowDialog()
                 Else
-                    MessageBox.Show("Invalid login credentials.", "Login Failed")
+                    MessageBox.Show("ID and/or Password are not Valid")
                 End If
             End Using
         End Using

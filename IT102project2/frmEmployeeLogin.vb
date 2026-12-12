@@ -19,11 +19,9 @@ Public Class frmEmployeeLogin
                     Dim strRole As String = reader("strEmployeeRole").ToString()
                     Dim intEmployeeKey As Integer = Convert.ToInt32(reader("strEmployeeTableKey"))
                     If strRole = "Pilot" Then
-                        Dim intPilotID As Integer = intEmployeeKey
                         Dim frmPilotMenuDisplay As New frmPilotMainMenu(intEmployeeKey)
                         frmPilotMenuDisplay.ShowDialog()
                     ElseIf strRole = "Attendant" Then
-                        Dim intAttendantID As Integer = intEmployeeKey
                         Dim frmAttendantMenuDisplay As New frmAttendantMainMenu(intEmployeeKey)
                         frmAttendantMenuDisplay.ShowDialog()
                     ElseIf strRole = "Admin" Then
@@ -31,7 +29,7 @@ Public Class frmEmployeeLogin
                         frmAdminMenuDisplay.ShowDialog()
                     End If
                 Else
-                    MessageBox.Show("Invalid login credentials.", "Login Failed")
+                    MessageBox.Show("ID and/or Password are not Valid")
                 End If
             End Using
         End Using

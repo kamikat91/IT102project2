@@ -24,7 +24,10 @@ Public Class frmUpdatePilots
                 cbopilotroles.ValueMember = "intPilotRoleID"
             End Using
 
-            Dim strSelectPilot As String = "SELECT * FROM TPilots WHERE intPilotID = @intPilotID"
+        Dim strSelectPilot As String = "SELECT TPilots.*, TStaff.strEmployeeLoginID, TStaff.strEmployeePassword " &
+                                       "FROM TPilots " &
+                                       "JOIN TStaff ON TPilots.intStaffID = TStaff.intStaffID " &
+                                       "WHERE TPilots.intPilotID = @intPilotID"
         Using cmdPilot As New SQLiteCommand(strSelectPilot, conn)
             cmdPilot.Parameters.AddWithValue("@intPilotID", intPilotID)
 
@@ -37,6 +40,8 @@ Public Class frmUpdatePilots
                     txtdateoftermination.Text = reader("dtmDateOfTermination").ToString()
                     txtdateoflicense.Text = reader("dtmDateOfLicense").ToString()
                     cbopilotroles.SelectedValue = Convert.ToInt32(reader("intPilotRoleID"))
+                    txtloginID.Text = reader("strEmployeeLoginID").ToString()
+                    txtpassword.Text = reader("strEmployeePassword").ToString()
                 End If
             End Using
         End Using
@@ -89,6 +94,20 @@ Public Class frmUpdatePilots
                 command.ExecuteNonQuery()
             End Using
 
+
+        Dim strUpdateStaffQuery As String =
+            "UPDATE TStaff " &
+            "SET strEmployeeLoginID = @strEmployeeLoginID, " &
+            "    strEmployeePassword = @strEmployeePassword " &
+            "WHERE intStaffID = (SELECT intStaffID FROM TPilots WHERE intPilotID = @intPilotID)"
+
+        Using cmdStaff As New SQLiteCommand(strUpdateStaffQuery, conn)
+            cmdStaff.Parameters.AddWithValue("@strEmployeeLoginID", strloginID)
+            cmdStaff.Parameters.AddWithValue("@strEmployeePassword", strpassword)
+            cmdStaff.Parameters.AddWithValue("@intPilotID", intPilotID)
+
+            cmdStaff.ExecuteNonQuery()
+        End Using
 
         MessageBox.Show("Row updated!")
     End Sub

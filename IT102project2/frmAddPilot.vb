@@ -44,16 +44,7 @@ Public Class frmAddPilot
                 intNextPrimaryKey = reader.GetInt32(0)
             End Using
         End Using
-        '' this query get the primary key
-        Dim strInsertQuery As String =
-            $"INSERT INTO TPilots VALUES 
-                ({intNextPrimaryKey}, '{strFirstName}', '{strLastName}', '{strEmployeeID}',
-                '{strDateOfHire}', '{strDateOfTermination}',
-                '{strDateOfLicense}', {intPilotRoleID})"
-        Using command As New SQLiteCommand(strInsertQuery, conn)
-            command.ExecuteNonQuery()
-        End Using
-        '' this query does the insert
+        '' this query gets the primary key for TStaff
 
         Dim strStaffKeyQuery As String = "SELECT MAX(intStaffID) + 1 FROM TStaff"
         Using command As New SQLiteCommand(strStaffKeyQuery, conn)
@@ -62,14 +53,24 @@ Public Class frmAddPilot
                 intNextStaffKey = reader.GetInt32(0)
             End Using
         End Using
-        '' this query gets the primary key for TStaff
+        '' this query inserts into TStaff
 
         Dim strInsertStaffQuery As String =
             $"INSERT INTO TStaff VALUES 
-                ({intNextStaffKey}, '{strLoginID}', '{strPassword}', 'Pilot', {intNextPrimaryKey})"
+                ({intNextStaffKey}, '{strloginID}', '{strpassword}', 'Pilot', {intNextPrimaryKey})"
         Using command As New SQLiteCommand(strInsertStaffQuery, conn)
             command.ExecuteNonQuery()
         End Using
-        '' this query inserts into TStaff
+        '' this query get the primary key
+        Dim strInsertQuery As String =
+            $"INSERT INTO TPilots VALUES 
+                ({intNextPrimaryKey}, '{strFirstName}', '{strLastName}', '{strEmployeeID}',
+                '{strDateOfHire}', '{strDateOfTermination}',
+                '{strDateOfLicense}', {intPilotRoleID}, {intNextStaffKey})"
+        Using command As New SQLiteCommand(strInsertQuery, conn)
+            command.ExecuteNonQuery()
+        End Using
+        '' this query does the insert
+
     End Sub
 End Class
