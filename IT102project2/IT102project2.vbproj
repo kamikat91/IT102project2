@@ -148,12 +148,6 @@
     <Compile Include="frmAttendantMainMenu.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmAttendantSelect.Designer.vb">
-      <DependentUpon>frmAttendantSelect.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmAttendantSelect.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmCustomerFlight.Designer.vb">
       <DependentUpon>frmCustomerFlight.vb</DependentUpon>
     </Compile>
@@ -170,12 +164,6 @@
       <DependentUpon>frmCustomerMainMenu.vb</DependentUpon>
     </Compile>
     <Compile Include="frmCustomerMainMenu.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmCustomerSelect.Designer.vb">
-      <DependentUpon>frmCustomerSelect.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmCustomerSelect.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmEmployeeLogin.Designer.vb">
@@ -225,12 +213,6 @@
       <DependentUpon>frmPilotMainMenu.vb</DependentUpon>
     </Compile>
     <Compile Include="frmPilotMainMenu.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmPilotSelect.Designer.vb">
-      <DependentUpon>frmPilotSelect.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmPilotSelect.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmUpdateAttendants.Designer.vb">
@@ -297,9 +279,6 @@
     <EmbeddedResource Include="frmAttendantMainMenu.resx">
       <DependentUpon>frmAttendantMainMenu.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmAttendantSelect.resx">
-      <DependentUpon>frmAttendantSelect.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmCustomerFlight.resx">
       <DependentUpon>frmCustomerFlight.vb</DependentUpon>
     </EmbeddedResource>
@@ -308,9 +287,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmCustomerMainMenu.resx">
       <DependentUpon>frmCustomerMainMenu.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmCustomerSelect.resx">
-      <DependentUpon>frmCustomerSelect.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmEmployeeLogin.resx">
       <DependentUpon>frmEmployeeLogin.vb</DependentUpon>
@@ -335,9 +311,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmPilotMainMenu.resx">
       <DependentUpon>frmPilotMainMenu.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmPilotSelect.resx">
-      <DependentUpon>frmPilotSelect.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmUpdateAttendants.resx">
       <DependentUpon>frmUpdateAttendants.vb</DependentUpon>
