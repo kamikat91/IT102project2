@@ -26,6 +26,10 @@ Partial Class frmAddCustomerFlight
         Me.txtinput = New System.Windows.Forms.TextBox()
         Me.cboflights = New System.Windows.Forms.ComboBox()
         Me.btnsubmit = New System.Windows.Forms.Button()
+        Me.costforflight = New System.Windows.Forms.GroupBox()
+        Me.radreservedseat = New System.Windows.Forms.RadioButton()
+        Me.raddesignatedseatatcheckin = New System.Windows.Forms.RadioButton()
+        Me.costforflight.SuspendLayout()
         Me.SuspendLayout()
         '
         'Label1
@@ -62,17 +66,55 @@ Partial Class frmAddCustomerFlight
         Me.btnsubmit.Text = "Submit"
         Me.btnsubmit.UseVisualStyleBackColor = True
         '
+        'costforflight
+        '
+        Me.costforflight.Controls.Add(Me.raddesignatedseatatcheckin)
+        Me.costforflight.Controls.Add(Me.radreservedseat)
+        Me.costforflight.Location = New System.Drawing.Point(62, 23)
+        Me.costforflight.Name = "costforflight"
+        Me.costforflight.Size = New System.Drawing.Size(216, 100)
+        Me.costforflight.TabIndex = 56
+        Me.costforflight.TabStop = False
+        Me.costforflight.Text = "Cost for Flight"
+        '
+        'radreservedseat
+        '
+        Me.radreservedseat.AutoSize = True
+        Me.radreservedseat.Enabled = False
+        Me.radreservedseat.Location = New System.Drawing.Point(7, 22)
+        Me.radreservedseat.Name = "radreservedseat"
+        Me.radreservedseat.Size = New System.Drawing.Size(119, 20)
+        Me.radreservedseat.TabIndex = 0
+        Me.radreservedseat.TabStop = True
+        Me.radreservedseat.Text = "Reserved Seat"
+        Me.radreservedseat.UseVisualStyleBackColor = True
+        '
+        'raddesignatedseatatcheckin
+        '
+        Me.raddesignatedseatatcheckin.AutoSize = True
+        Me.raddesignatedseatatcheckin.Enabled = False
+        Me.raddesignatedseatatcheckin.Location = New System.Drawing.Point(7, 58)
+        Me.raddesignatedseatatcheckin.Name = "raddesignatedseatatcheckin"
+        Me.raddesignatedseatatcheckin.Size = New System.Drawing.Size(197, 20)
+        Me.raddesignatedseatatcheckin.TabIndex = 1
+        Me.raddesignatedseatatcheckin.TabStop = True
+        Me.raddesignatedseatatcheckin.Text = "Designated Seat at Check In"
+        Me.raddesignatedseatatcheckin.UseVisualStyleBackColor = True
+        '
         'frmAddCustomerFlight
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(800, 450)
+        Me.Controls.Add(Me.costforflight)
         Me.Controls.Add(Me.btnsubmit)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.txtinput)
         Me.Controls.Add(Me.cboflights)
         Me.Name = "frmAddCustomerFlight"
         Me.Text = "frmAddCustomerFlight"
+        Me.costforflight.ResumeLayout(False)
+        Me.costforflight.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -82,4 +124,7 @@ Partial Class frmAddCustomerFlight
     Friend WithEvents txtinput As TextBox
     Friend WithEvents cboflights As ComboBox
     Friend WithEvents btnsubmit As Button
+    Friend WithEvents costforflight As GroupBox
+    Friend WithEvents raddesignatedseatatcheckin As RadioButton
+    Friend WithEvents radreservedseat As RadioButton
 End Class

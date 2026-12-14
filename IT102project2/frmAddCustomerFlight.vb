@@ -32,6 +32,10 @@ Public Class frmAddCustomerFlight
         cboflightchosen = cboflights.SelectedValue
         strseatchosen = txtinput.Text
 
+        If txtinput.Text = "" Then
+            MessageBox.Show("Please enter a seat number.")
+            Return
+        End If
 
         Dim strInsertQuery As String = "INSERT INTO TFlightPassengers (intFlightID, intPassengerID, strSeat) " &
                                  "VALUES (@intFlightID, @intPassengerID, @strSeat)"
@@ -42,6 +46,16 @@ Public Class frmAddCustomerFlight
                 command.Parameters.AddWithValue("@strSeat", strseatchosen)
                 command.ExecuteNonQuery()
             End Using
+
+    End Sub
+
+    Private Sub radreservedseat_CheckedChanged(sender As Object, e As EventArgs) Handles radreservedseat.CheckedChanged
+        If cboflights.SelectedValue Is Nothing Then
+            MessageBox.Show("Please select a flight from the dropdown.")
+            Exit Sub
+        Else
+            radreservedseat.Enabled = True
+        End If
 
     End Sub
 End Class

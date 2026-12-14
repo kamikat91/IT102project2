@@ -172,13 +172,6 @@
     <Compile Include="frmEmployeeLogin.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmMain.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmMain.Designer.vb">
-      <DependentUpon>frmMain.vb</DependentUpon>
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmMainLogin.Designer.vb">
       <DependentUpon>frmMainLogin.vb</DependentUpon>
     </Compile>
@@ -290,9 +283,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmEmployeeLogin.resx">
       <DependentUpon>frmEmployeeLogin.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmMain.resx">
-      <DependentUpon>frmMain.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmMainLogin.resx">
       <DependentUpon>frmMainLogin.vb</DependentUpon>
