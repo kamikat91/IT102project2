@@ -24,12 +24,13 @@ Partial Class frmAdminMainMenuForm
     Private Sub InitializeComponent()
         Me.btnmanagepilots = New System.Windows.Forms.Button()
         Me.btnmanageattendants = New System.Windows.Forms.Button()
+        Me.btncreateflights = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         '
         'btnmanagepilots
         '
         Me.btnmanagepilots.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!)
-        Me.btnmanagepilots.Location = New System.Drawing.Point(161, 183)
+        Me.btnmanagepilots.Location = New System.Drawing.Point(45, 185)
         Me.btnmanagepilots.Name = "btnmanagepilots"
         Me.btnmanagepilots.Size = New System.Drawing.Size(149, 71)
         Me.btnmanagepilots.TabIndex = 55
@@ -39,18 +40,29 @@ Partial Class frmAdminMainMenuForm
         'btnmanageattendants
         '
         Me.btnmanageattendants.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!)
-        Me.btnmanageattendants.Location = New System.Drawing.Point(441, 183)
+        Me.btnmanageattendants.Location = New System.Drawing.Point(325, 185)
         Me.btnmanageattendants.Name = "btnmanageattendants"
         Me.btnmanageattendants.Size = New System.Drawing.Size(149, 71)
         Me.btnmanageattendants.TabIndex = 56
         Me.btnmanageattendants.Text = "Manage Attendants"
         Me.btnmanageattendants.UseVisualStyleBackColor = True
         '
+        'btncreateflights
+        '
+        Me.btncreateflights.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!)
+        Me.btncreateflights.Location = New System.Drawing.Point(586, 185)
+        Me.btncreateflights.Name = "btncreateflights"
+        Me.btncreateflights.Size = New System.Drawing.Size(149, 71)
+        Me.btncreateflights.TabIndex = 57
+        Me.btncreateflights.Text = "Create Flights"
+        Me.btncreateflights.UseVisualStyleBackColor = True
+        '
         'frmAdminMainMenuForm
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(800, 450)
+        Me.Controls.Add(Me.btncreateflights)
         Me.Controls.Add(Me.btnmanageattendants)
         Me.Controls.Add(Me.btnmanagepilots)
         Me.Name = "frmAdminMainMenuForm"
@@ -61,4 +73,5 @@ Partial Class frmAdminMainMenuForm
 
     Friend WithEvents btnmanagepilots As Button
     Friend WithEvents btnmanageattendants As Button
+    Friend WithEvents btncreateflights As Button
 End Class

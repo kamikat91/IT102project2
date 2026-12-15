@@ -8,4 +8,9 @@
         Dim frmmanageattendants As New frmManageAttendants
         frmmanageattendants.ShowDialog()
     End Sub
+
+    Private Sub btncreateflights_Click(sender As Object, e As EventArgs) Handles btncreateflights.Click
+        Dim frmAddFlights As New frmAddFlights
+        frmAddFlights.ShowDialog()
+    End Sub
 End Class
